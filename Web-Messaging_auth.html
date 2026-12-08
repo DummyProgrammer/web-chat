@@ -537,6 +537,10 @@
 					// LocalStorage usage is must for this product
 					localStorage.setItem('authFetching', false);  // eslint-disable-line
 					toggleLogin();
+					// for step-up authentication
+					Genesys("command", "Auth.getTokens", function() {
+  						console.log("User Authenticated!")
+					});
 				});
 
 				AuthProvider.subscribe('Auth.error', (error) => {
