@@ -370,6 +370,10 @@
 				}
 			});
 
+			Genesys("subscribe", "MessagingService.restored", function({ data }) {
+    			console.log("RESTORED!");
+			});
+
 			function toggleLogin() {
 				if (bAuthenticated) {
 					document.getElementById("okta_sign_in").style.display = 'none';
